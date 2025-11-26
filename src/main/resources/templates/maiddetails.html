@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" th:href="@{/logo.png}" type="image/png">
+<title>Maid Details</title>
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<!-- Favicon -->
+<link th:href="@{/images/logo.png}" rel="icon">
+<link th:href="@{/css/maiddetails.css}" rel="stylesheet">
+</head>
+<body>
+
+	<div class="toast-container position-fixed p-3 mb-5"
+		style="top: 20px; right: 20px; z-index: 4000;">
+
+		<!-- Success Toast -->
+		<div th:if="${successMsg}"
+			class="toast align-items-center text-white bg-success border-0"
+			id="successToast" role="alert" aria-live="assertive"
+			aria-atomic="true">
+			<div class="d-flex">
+				<div class="toast-body" th:text="${successMsg}"></div>
+				<button type="button" class="custom-close-btn"
+					data-bs-dismiss="toast" aria-label="Close">✕</button>
+
+			</div>
+		</div>
+	</div>
+
+	<header>
+		<h1>Maid Details</h1>
+	</header>
+
+	<main>
+		<div class="maid-details">
+
+			<!-- Maid Profile Image -->
+			<img th:src="${maidData.profileImageUrl}" alt="Maid Image" />
+
+			<div class="details">
+				<p>
+					<strong>Name:</strong> <span th:text="${maidData.name}"></span>
+				</p>
+				<p>
+					<strong>Phone:</strong><span
+						th:text="${'xxxxxx' + #strings.substring(maidData.phno.toString(), maidData.phno.toString().length() - 4)}"></span>
+				</p>
+				<p>
+					<strong>Service:</strong> <span th:text="${maidData.service}"></span>
+				</p>
+				<p>
+					<strong>Area:</strong> <span th:text="${maidData.area}"></span>
+				</p>
+				<p>
+					<strong>Gender:</strong> <span th:text="${maidData.gender}"></span>
+				</p>
+				<p>
+					<strong>Address:</strong> <span th:text="${maidData.addrs}"></span>
+				</p>
+				<div class="buttons">
+					<a href="#" data-bs-toggle="modal" data-bs-target="#bookingModal">Booked
+						Here</a>
+					<div class="verify-logo">
+						<img alt="Verified Document"
+							th:src="@{/images/document_verify.png}">
+					</div>
+				</div>
+
+
+
+
+			</div>
+		</div>
+	</main>
+
+	<!-- Modal -->
+	<div class="modal fade" id="bookingModal" tabindex="-1"
+		aria-labelledby="bookingModalLabel" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+
+				<!-- Modal Header -->
+				<div class="modal-header">
+					<h5 class="modal-title" id="bookingModalLabel">Book Your
+						Service</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"
+						aria-label="Close"></button>
+				</div>
+
+				<!-- Modal Body -->
+				<div class="modal-body">
+					<form th:action="@{/create_booking}" method="post"
+						th:object="${book}">
+						<input type="hidden" name="mid" th:value="${maidData.mid}" /> 
+							<span style="font-size: 15px;">Enter The Service Date (Which
+							Date you Want the Service):</span>
+						<div class="mb-3">
+							<input type="date" class="form-control" id="serviceDate"
+								th:field="*{serviceDate}" required>
+						</div>
+						
+						
+						<div class="mb-3">
+							
+							<label for="duration" class="form-label">Duration:</label>
+							
+							 <select class="form-select" th:field="*{duration}"
+											id="duration">
+											<option value="">Select</option>
+											<option value="2">2 Hour (₹6,000)</option>
+											<option value="3">4 Hour (₹8,000)</option>
+											<option value="8">8 Hour (₹14,000)</option>
+											<option value="10">10 Hour (₹16,000)</option>
+											<option value="18">18 Hour (₹18,000)</option>
+											<option value="24">24 Hour (₹20,000)</option>
+										</select>
+						</div>
+
+						<div class="buttons2">
+							<button class="btn btn-primary" type="submit">Submit</button>
+						</div>
+					</form>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+	<button class="translate-btn" onclick="loadTranslator()">🌐
+		Translate</button>
+
+	<div id="google_translate_container">
+		<span id="close_translate" onclick="closeTranslate()">×</span>
+		<div id="google_translate_element"></div>
+	</div>
+
+
+
+	<script type="text/javascript">
+		function loadTranslator() {
+			if (!window.googleTranslateLoaded) {
+				window.googleTranslateLoaded = true;
+
+				var script = document.createElement('script');
+				script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+				document.body.appendChild(script);
+			}
+
+			document.getElementById('google_translate_container').style.display = "block";
+		}
+
+		function googleTranslateElementInit() {
+			new google.translate.TranslateElement({
+				pageLanguage : 'en',
+				includedLanguages : 'en,hi,mr'
+			}, 'google_translate_element');
+		}
+
+		function closeTranslate() {
+			document.getElementById('google_translate_container').style.display = 'none';
+		}
+		
+		
+		document.addEventListener("DOMContentLoaded", function() {
+			const successToastEl = document.getElementById('successToast');
+			const errorToastEl = document.getElementById('errorToast');
+
+			if (successToastEl) {
+				const toast = new bootstrap.Toast(successToastEl, {
+					delay : 4000,
+					autohide : true
+				});
+				toast.show();
+			}
+
+			if (errorToastEl) {
+				const toast = new bootstrap.Toast(errorToastEl, {
+					delay : 4000,
+					autohide : true
+				});
+				toast.show();
+			}
+		});
+	</script>
+
+
+</body>
+</html>

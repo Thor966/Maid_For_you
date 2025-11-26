@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="utf-8">
+<title>Maid For You...- Cleaning Company Website</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="Cleaning Company Website" name="keywords">
+<meta content="Cleaning Company Website" name="description">
+
+<!-- Google Font -->
+<link
+	href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400&display=swap"
+	rel="stylesheet">
+
+<!-- CSS Libraries -->
+<link
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+	rel="stylesheet">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link href="lib/owlcarousel/assets/owl.carousel.min.css"
+	rel="stylesheet">
+<link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+<!-- Template Stylesheet -->
+<link th:href="@{/css/style.css}" rel="stylesheet">
+<link rel="icon" th:href="@{/images/logo.png}" type="image/png">
+</head>
+
+
+<body>
+
+	<div class="wrapper">
+	
+	<div class="toast-container position-fixed p-3 mb-5"
+			style="top: 20px; right: 20px; z-index: 4000;">
+
+			<!-- Success Toast -->
+			<div th:if="${successMsg}"
+				class="toast align-items-center text-white bg-success border-0"
+				id="successToast" role="alert" aria-live="assertive"
+				aria-atomic="true">
+				<div class="d-flex">
+					<div class="toast-body" th:text="${successMsg}"></div>
+
+				</div>
+			</div>
+
+			<!-- Error Toast -->
+			<div th:if="${errorMsg}"
+				class="toast align-items-center text-white bg-danger border-0"
+				id="errorToast" role="alert" aria-live="assertive"
+				aria-atomic="true">
+				<div class="d-flex">
+					<div class="toast-body" th:text="${errorMsg}"></div>
+
+				</div>
+			</div>
+
+		</div>
+
+		<!-- Header Start -->
+		<div class="header">
+			<div class="container-fluid">
+				<div class="header-top row align-items-center">
+					<div class="col-lg-3">
+						<div class="brand">
+							<a th:href="@{/index}"> Maid For You... <!-- <img th:src="@{/img/logo.png}" alt="Logo"> -->
+							</a>
+						</div>
+					</div>
+					<div class="col-lg-9">
+						<div class="topbar">
+							<div class="topbar-col">
+								<a href="tel:+01234567890"><i class="fa fa-phone-alt"></i>+
+									91 - 0240- 2558101 to 10</a>
+							</div>
+							<div class="topbar-col">
+								<a href="mailto:info@example.com"><i class="fa fa-envelope"></i>maidforyou431001@gmail.com</a>
+							</div>
+							<div class="topbar-col">
+								<div class="topbar-social">
+									<a href="https://twitter.com/MaidFor3082"><i
+										class="fab fa-twitter"></i></a> <a href=""><i
+										class="fab fa-facebook-f"></i></a> <a
+										href="https://www.youtube.com/watch?v=KvzzhAzOKt8"><i
+										class="fab fa-youtube"></i></a> <a href=""><i
+										class="fab fa-instagram"></i></a> <a
+										href="https://twitter.com/MaidFor3082"><i
+										class="fab fa-linkedin-in"></i></a>
+								</div>
+							</div>
+						</div>
+						<div class="navbar navbar-expand-lg bg-light navbar-light">
+							<a href="#" class="navbar-brand">MENU</a>
+							<button type="button" class="navbar-toggler"
+								data-toggle="collapse" data-target="#navbarCollapse">
+								<span class="navbar-toggler-icon"></span>
+							</button>
+
+							<div class="collapse navbar-collapse justify-content-between"
+								id="navbarCollapse">
+								<div class="navbar-nav ml-auto">
+									<a th:href="@{/}" class="nav-item nav-link">Home</a> <a
+										th:href="@{/about}" class="nav-item nav-link">About</a> <a
+										th:href="@{/service}" class="nav-item nav-link active">Service</a>
+									<a th:href="@{/bookings}" class="nav-item nav-link">Booking</a>
+									<a th:href="@{/contact}" class="nav-item nav-link">Contact</a>
+									<!-- Profile dropdown for user or maid -->
+									<div th:if="${session.user != null or session.maid != null or session.admin != null}"
+										class="nav-item dropdown">
+										<a href="#" class="nav-link dropdown-toggle"
+											data-toggle="dropdown"> <i
+											class="bi bi-person-fill bi-lg"></i>
+										</a>
+										<div class="dropdown-menu dropdown-menu-right">
+										
+											<!-- Admin links -->
+											<a th:if="${session.admin != null}" th:href="@{/admin_dashboard}"
+												class="dropdown-item">My Profile</a> <a
+												th:if="${session.admin != null}" th:href="@{/settings}"
+												class="dropdown-item">Settings</a>
+										
+											<!-- User links -->
+											<a th:if="${session.user != null}" th:href="@{/user_profile}"
+												class="dropdown-item">My Profile</a> <a
+												th:if="${session.user != null}" th:href="@{/user_settings}"
+												class="dropdown-item">Settings</a>
+
+											<!-- Maid links -->
+											<a th:if="${session.maid != null}" th:href="@{/maid_profile}"
+												class="dropdown-item">My Profile</a> <a
+												th:if="${session.maid != null}"
+												th:href="@{/maid_profile_settings}" class="dropdown-item">Settings</a>
+
+											<div class="dropdown-divider"></div>
+											<a th:href="@{/logout}" class="dropdown-item text-danger">Logout</a>
+										</div>
+									</div>
+									
+									<a th:if="${session.user == null and session.maid == null and session.admin == null}" id="loginBtn"
+										th:href="@{/login}" class="btn">Login here</a>
+									
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Header End -->
+
+
+
+	<!-- Page Header Start -->
+	<div class="page-header">
+		<div class="container">
+			<div class="row">
+				<div class="col-12">
+					<h2>Our Services</h2>
+				</div>
+				<div class="col-12">
+					<a th:href="@{/index}">Home</a> <a th:href="@{/service}">Our
+						Services</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Page Header End -->
+
+	<!-- Service Start -->
+	<div class="service">
+		<div class="container">
+			<div class="section-header">
+				<p>Our Services</p>
+				<h2>Provide Services Worldwide</h2>
+			</div>
+			<div class="row">
+
+				<!-- House Maid -->
+				<div class="col-lg-3 col-md-6">
+					<div class="service-item">
+						<img th:src="@{/images/house_maid.png}" alt="Service">
+						<h3>House Maid</h3>
+						<p>Maid For You offers reliable House Maid Services for daily
+							cleaning, dusting, mopping, and home organization. Our trained
+							maids ensure a hygienic, comfortable, and well-maintained living
+							space. With professionalism and care, we make your home tidy,
+							fresh, and stress-free.</p>
+						<a class="btn" th:href="@{/bookings}">Learn More</a>
+					</div>
+				</div>
+
+				<!-- Cleaning -->
+				<div class="col-lg-3 col-md-6">
+					<div class="service-item">
+						<img th:src="@{/images/cleaning.png}" alt="Service">
+						<h3>Cleaning</h3>
+						<p>Maid For You provides expert Cleaning Services to keep your
+							home spotless and hygienic. Our professionals perform deep
+							cleaning, routine maintenance, and special cleaning using
+							eco-friendly products. We focus on quality, precision, and care,
+							ensuring your home remains bright, fresh.</p>
+						<a class="btn" th:href="@{/bookings}">Learn More</a>
+					</div>
+				</div>
+
+				<!-- Cooks -->
+				<div class="col-lg-3 col-md-6">
+					<div class="service-item">
+						<img th:src="@{/images/cook.png}" alt="Service">
+						<h3>Cooks</h3>
+						<p>Our skilled Cook Services bring fresh, healthy, and
+							homestyle meals to your kitchen. We prepare daily food,
+							traditional dishes, and customized diet plans based on your
+							taste. With hygiene, quality ingredients, and timely service, we
+							make your cooking routine easier, enjoyable, and completely
+							hassle-free.</p>
+						<a class="btn" th:href="@{/bookings}">Learn More</a>
+					</div>
+				</div>
+
+				<!-- Baby Sitter -->
+				<div class="col-lg-3 col-md-6">
+					<div class="service-item">
+						<img th:src="@{/images/baby_sitter.png}" alt="Service">
+						<h3>Baby Sitter</h3>
+						<p>Our Baby Care Services ensure safe, gentle, and attentive
+							support for your little ones. We handle feeding, bathing, diaper
+							changes, and daily routines while maintaining a clean and
+							nurturing environment. Parents enjoy peace of mind knowing their
+							child is cared for with love, patience.</p>
+						<a class="btn" th:href="@{/bookings}">Learn More</a>
+					</div>
+				</div>
+
+				<!-- Elder Care -->
+				<div class="col-lg-3 col-md-6">
+					<div class="service-item">
+						<img th:src="@{/images/elder_care.png}" alt="Service">
+						<h3>Elder Care</h3>
+						<p>Maid For You offers compassionate Elder Care Services
+							focused on comfort, dignity, and daily assistance. Our trained
+							caregivers help with personal care, meals, medication reminders,
+							and companionship. We create a safe, respectful, and supportive
+							environment that enhances seniors.</p>
+						<a class="btn" th:href="@{/bookings}">Learn More</a>
+					</div>
+				</div>
+
+				<!-- Garden Care Taker -->
+				<div class="col-lg-3 col-md-6">
+					<div class="service-item">
+						<img th:src="@{/images/garden_care_taker.png}" alt="Service">
+						<h3>Garden Care Taker</h3>
+						<p>Our Garden Care Taker Services keep your outdoor spaces
+							green, healthy, and beautifully maintained. We manage watering,
+							trimming, planting, lawn care, and seasonal tasks. With expert
+							attention and passion for greenery, we ensure your garden stays
+							vibrant, organized, and refreshing throughout the year.</p>
+						<a class="btn" th:href="@{/bookings}">Learn More</a>
+					</div>
+				</div>
+
+				<!-- Patient Care Taker -->
+				<div class="col-lg-3 col-md-6">
+					<div class="service-item">
+						<img th:src="@{/images/patient_care_taker.png}" alt="Service">
+						<h3>Patient Care Taker</h3>
+						<p>Our Patient Care Taker Services provide supportive home
+							care for individuals recovering from illness or surgery. We
+							assist with mobility, feeding, hygiene, medication reminders, and
+							daily routines. With patient, calm, and attentive care, we ensure
+							safe and comfortable recovery within the home environment.</p>
+						<a class="btn" th:href="@{/bookings}">Learn More</a>
+					</div>
+				</div>
+
+				<!-- Nurse -->
+				<div class="col-lg-3 col-md-6">
+					<div class="service-item">
+						<img th:src="@{/images/nurse.png}" alt="Service">
+						<h3>Nurse</h3>
+						<p>Our Home Nursing Services include wound care, injections,
+							vital monitoring, medication management, and post-surgical
+							support. Our certified nurses maintain strict hygiene, safety,
+							and compassionate care, helping patients recover comfortably and
+							faster at home with personalized medical attention and
+							professional expertise.</p>
+						<a class="btn" th:href="@{/bookings}">Learn More</a>
+					</div>
+				</div>
+
+				<!-- Driver -->
+				<div class="col-lg-3 col-md-6">
+					<div class="service-item">
+						<img th:src="@{/images/driver.png}" alt="Service">
+						<h3>Driver</h3>
+						<p>Our Driver Services provide safe, punctual, and comfortable
+							transportation for your daily needs. From office commutes to
+							school drops and long-distance travel, our trained drivers ensure
+							responsible driving and route expertise. Enjoy stress-free,
+							reliable, and convenient travel experiences every day with
+							complete peace of mind.</p>
+						<a class="btn" th:href="@{/bookings}">Learn More</a>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+	<!-- Service End -->
+
+
+
+
+	<!-- Feature Start -->
+	<div class="feature">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-5">
+					<div class="section-header left">
+						<p>Why Choose Us</p>
+						<h2>Expert Cleaners and World Class Services</h2>
+					</div>
+					<p>At Expert Cleaners, we pride ourselves on delivering
+						world-class services that exceed our clients' expectations. Our
+						team of experienced and meticulous cleaners is dedicated to
+						providing unparalleled maid services tailored to suit your
+						specific needs. Whether you require regular cleaning maintenance
+						or a one-time deep clean, we approach every task with
+						professionalism and attention to detail.</p>
+					<a class="btn" th:href="@{/service}">Learn More</a>
+				</div>
+				<div class="col-md-7">
+					<div class="row align-items-center feature-item">
+						<div class="col-5">
+							<img th:src="@{/images/feature-1.jpg}" alt="Feature">
+						</div>
+						<div class="col-7">
+							<h3>Expert Cleaners</h3>
+							<p>Our team of dedicated professionals is committed to
+								transforming your space into a pristine sanctuary</p>
+						</div>
+					</div>
+					<div class="row align-items-center feature-item">
+						<div class="col-5">
+							<img th:src="@{/images/feature-2.jpg}" alt="Feature">
+						</div>
+						<div class="col-7">
+							<h3>Reasonable Prices</h3>
+							<p>Our mission is to provide exceptional cleaning services at
+								prices that won't strain your budget</p>
+						</div>
+					</div>
+					<div class="row align-items-center feature-item">
+						<div class="col-5">
+							<img th:src="@{/images/feature-3.jpg}" alt="Feature">
+						</div>
+						<div class="col-7">
+							<h3>Quick & Best Services</h3>
+							<p>Our dedicated team is committed to delivering top-notch
+								cleaning solutions tailored to your needs</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Feature End -->
+
+
+
+	<!-- Pricing Plan Start -->
+	<div class="price">
+		<div class="container">
+			<div class="section-header">
+				<p>Pricing Plan</p>
+				<h2>No Extra Hidden Charges</h2>
+			</div>
+
+			<div class="row">
+				<!-- Card 1 (Yellow) -->
+				<div class="col-md-4">
+					<div class="price-item">
+						<div class="price-header">
+							<div class="price-icon">
+								<i class="fa fa-home"></i>
+							</div>
+							<div class="price-pricing">
+								<h2>
+									<small>₹</small>6,000
+								</h2>
+							</div>
+						</div>
+						<div class="price-body">
+							<ul class="price-des">
+								<li>2 Hours</li>
+								<li>2 Days Holiday Per Month Mandatory</li>
+							</ul>
+						</div>
+						<div class="price-footer">
+							<div class="price-action">
+								<a th:href="@{/bookings}"><i class="fa fa-shopping-cart"></i>Book
+									Now</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Card 2 (Blue) -->
+				<div class="col-md-4">
+					<div class="price-item featured-item">
+						<div class="price-header">
+							<div class="price-icon">
+								<i class="fa fa-home"></i>
+							</div>
+							<div class="price-pricing">
+								<h2>
+									<small>₹</small>8,000
+								</h2>
+							</div>
+						</div>
+						<div class="price-body">
+							<ul class="price-des">
+								<li>4 Hours</li>
+								<li>2 Days Holiday Per Month Mandatory</li>
+							</ul>
+						</div>
+						<div class="price-footer">
+							<div class="price-action">
+								<a th:href="@{/bookings}"><i class="fa fa-shopping-cart"></i>Book
+									Now</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Card 3 (Yellow) -->
+				<div class="col-md-4">
+					<div class="price-item">
+						<div class="price-header">
+							<div class="price-icon">
+								<i class="fa fa-home"></i>
+							</div>
+							<div class="price-pricing">
+								<h2>
+									<small>₹</small>14,000
+								</h2>
+							</div>
+						</div>
+						<div class="price-body">
+							<ul class="price-des">
+								<li>8 Hours</li>
+								<li>2 Days Holiday Per Month</li>
+							</ul>
+						</div>
+						<div class="price-footer">
+							<div class="price-action">
+								<a th:href="@{/bookings}"><i class="fa fa-shopping-cart"></i>Book
+									Now</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Card 4 (blue) -->
+				<div class="col-md-4">
+					<div class="price-item">
+						<div class="price-header">
+							<div class="price-icon">
+								<i class="fa fa-home"></i>
+							</div>
+							<div class="price-pricing">
+								<h2>
+									<small>₹</small>16,000
+								</h2>
+							</div>
+						</div>
+						<div class="price-body">
+							<ul class="price-des">
+								<li>10 Hours</li>
+								<li>2 Days Holiday Per Month Mandatory</li>
+							</ul>
+						</div>
+						<div class="price-footer">
+							<div class="price-action">
+								<a th:href="@{/bookings}"><i class="fa fa-shopping-cart"></i>Book
+									Now</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Card 5 (yellow) -->
+				<div class="col-md-4">
+					<div class="price-item featured-item">
+						<div class="price-header">
+							<div class="price-icon">
+								<i class="fa fa-home"></i>
+							</div>
+							<div class="price-pricing">
+								<h2>
+									<small>₹</small>18,000
+								</h2>
+							</div>
+						</div>
+						<div class="price-body">
+							<ul class="price-des">
+								<li>12 Hours</li>
+								<li>2 Days Holiday Per Month Mandatory</li>
+							</ul>
+						</div>
+						<div class="price-footer">
+							<div class="price-action">
+								<a th:href="@{/bookings}"><i class="fa fa-shopping-cart"></i>Book
+									Now</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Card 6 (blue) -->
+				<div class="col-md-4">
+					<div class="price-item">
+						<div class="price-header">
+							<div class="price-icon">
+								<i class="fa fa-home"></i>
+							</div>
+							<div class="price-pricing">
+								<h2>
+									<small>₹</small>20,000
+								</h2>
+							</div>
+						</div>
+						<div class="price-body">
+							<ul class="price-des">
+								<li>24 Hours</li>
+								<li>2 Days Holiday Per Month Mandatory</li>
+							</ul>
+						</div>
+						<div class="price-footer">
+							<div class="price-action">
+								<a th:href="@{/bookings}"><i class="fa fa-shopping-cart"></i>Book
+									Now</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+	<!-- Pricing Plan End -->
+
+
+		<!-- Footer Start -->
+		<div class="footer">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-6 col-lg-3">
+						<div class="footer-contact">
+							<h2>Get In Touch</h2>
+							<p>
+								<i class="fa fa-map-marker-alt"></i> International Centre of
+								Excellence in Engineering and Management CIDCO Mahanagar,
+								Mailing address: Opp. Bajaj Auto Main Gate, Aurangabad-431136
+							</p>
+							<p>
+								<i class="fa fa-phone-alt"></i>Ph: + 91 - 0240- 2558101 to 10
+							</p>
+							<p>
+								<i class="fa fa-envelope"></i> maidforyou431001@gmail.com
+							</p>
+							<div class="footer-social">
+								<a th:href="@{https://twitter.com/MaidFor3082}"><i
+									class="fab fa-twitter"></i></a> <a th:href="@{#}"><i
+									class="fab fa-facebook-f"></i></a> <a
+									th:href="@{https://youtube.com/@MaidForYouWebServices?si=0LvkMbbAbO0p-J3m}"><i
+									class="fab fa-youtube"></i></a> <a th:href="@{#}"><i
+									class="fab fa-instagram"></i></a> <a
+									th:href="@{https://twitter.com/MaidFor3082}"><i
+									class="fab fa-linkedin-in"></i></a>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6 col-lg-3">
+						<div class="footer-link">
+							<h2>Useful Link</h2>
+							<a th:href="@{/about}">About Us</a> <a th:href="@{/about}">Our Story</a> <a
+								th:href="@{/service}">Our Services</a> <a th:href="@{/bookings}">Our
+								Maids</a> <a th:href="@{/contact}">Contact Us</a>
+						</div>
+					</div>
+					<div class="col-md-6 col-lg-3">
+						<div class="footer-link">
+							<h2>Useful Link</h2>
+							<a th:href="@{/bookings}">Our Clients</a> <a th:href="@{/bookings}">Clients
+								Review</a> <a th:href="@{/bookings}">Ongoing Project</a> <a th:href="@{/contact}">Customer
+								Support</a> <a th:href="@{/contact}">FAQs</a>
+						</div>
+					</div>
+					<div class="col-md-6 col-lg-3">
+						<div class="footer-form">
+							<h2>Stay Updated</h2>
+							<p>Get connected to our technical executive</p>
+							<form th:action="@{/subscribe}" th:object="${subscriber}"
+								method="post" class="subscriber" novalidate>
+								<input type="text" class="form-control" th:field="*{email}"
+									th:placeholder="'Email here'" required
+									pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$">
+
+								<button class="btn mt-2" type="submit">Submit</button>
+							</form>
+						</div>
+					</div>
+
+
+
+				</div>
+			</div>
+			<div class="container footer-menu">
+				<div class="f-menu">
+					<a th:href="@{#}">Terms of use</a> <a th:href="@{#}">Privacy
+						policy</a> <a th:href="@{#}">Cookies</a> <a th:href="@{#}">Help &
+						FQAs</a> <a th:href="@{/contact}">Contact us</a>
+				</div>
+			</div>
+			<div class="container copyright">
+				<div class="row">
+					<div class="col-md-6">
+						<p>
+							&copy; <a th:href="@{#}">Maid For You...</a> All Right Reserved.
+						</p>
+					</div>
+					<div class="col-md-6">
+						<p>
+							Designed By <a th:href="@{#}">Maid For You...</a>
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Footer End -->
+
+
+	<a th:href="@{#}" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+	<!-- JavaScript Libraries -->
+	<script th:src="@{https://code.jquery.com/jquery-3.4.1.min.js}"></script>
+	<script
+		th:src="@{https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js}"></script>
+	<script th:src="@{lib/easing/easing.min.js}"></script>
+	<script th:src="@{lib/owlcarousel/owl.carousel.min.js}"></script>
+	<script th:src="@{lib/isotope/isotope.pkgd.min.js}"></script>
+	<script th:src="@{lib/lightbox/js/lightbox.min.js}"></script>
+
+	<button class="translate-btn" onclick="loadTranslator()">🌐 Translate</button>
+
+<div id="google_translate_container">
+    <span id="close_translate" onclick="closeTranslate()">×</span>
+    <div id="google_translate_element"></div>
+</div>
+	
+
+	<script type="text/javascript">
+		function googleTranslateElementInit() {
+			new google.translate.TranslateElement({
+				pageLanguage : 'en'
+			}, 'google_translate_element');
+		}
+	</script>
+
+	<script type="text/javascript">
+	function loadTranslator() {
+	    if (!window.googleTranslateLoaded) {
+	        window.googleTranslateLoaded = true;
+
+	        var script = document.createElement('script');
+	        script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+	        document.body.appendChild(script);
+	    }
+	    
+	    document.getElementById('google_translate_container').style.display = "block";
+	}
+
+	function googleTranslateElementInit() {
+	    new google.translate.TranslateElement({
+	        pageLanguage: 'en',
+	        includedLanguages: 'en,hi,mr'
+	    }, 'google_translate_element');
+	}
+
+	function closeTranslate() {
+	    document.getElementById('google_translate_container').style.display = 'none';
+	}
+
+	
+	document.addEventListener("DOMContentLoaded", function() {
+		const successToastEl = document.getElementById('successToast');
+		const errorToastEl = document.getElementById('errorToast');
+
+		if (successToastEl) {
+			const toast = new bootstrap.Toast(successToastEl, {
+				delay : 4000,
+				autohide : true
+			});
+			toast.show();
+		}
+
+		if (errorToastEl) {
+			const toast = new bootstrap.Toast(errorToastEl, {
+				delay : 3000,
+				autohide : true
+			});
+			toast.show();
+		}
+	});
+	</script>
+
+	<!-- Template Javascript -->
+	<script th:src="@{/js/main.js}"></script>
+
+
+
+	</div>
+
+</body>
+
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maid For You | Manage Users</title>
+
+<!-- Bootstrap & Icons -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+	rel="stylesheet">
+
+<!-- Favicon -->
+<link th:href="@{/images/logo.png}" rel="icon">
+<link th:href="@{/css/manage_users.css}" rel="stylesheet">
+
+</head>
+<body>
+	<div class="container-fluid">
+	
+	<div class="toast-container position-fixed p-3 mb-5"
+			style="top: 20px; right: 20px; z-index: 4000;">
+
+			<!-- Success Toast -->
+			<div th:if="${successMsg}"
+				class="toast align-items-center text-white bg-success border-0"
+				id="successToast" role="alert" aria-live="assertive"
+				aria-atomic="true">
+				<div class="d-flex">
+					<div class="toast-body" th:text="${successMsg}"></div>
+
+				</div>
+			</div>
+
+			<!-- Error Toast -->
+			<div th:if="${errorMsg}"
+				class="toast align-items-center text-white bg-danger border-0"
+				id="errorToast" role="alert" aria-live="assertive"
+				aria-atomic="true">
+				<div class="d-flex">
+					<div class="toast-body" th:text="${errorMsg}"></div>
+
+				</div>
+			</div>
+
+		</div>
+	
+		<div class="row">
+			<!-- Sidebar -->
+			<nav class="col-md-2 col-lg-2 d-md-block sidebar p-3">
+				<h3 class="text-center">Admin</h3>
+				<ul class="nav flex-column">
+					<li><a class="nav-link active" th:href="@{/admin_dashboard}"><i
+							class="bi bi-speedometer2"></i> Dashboard</a></li>
+					<li><a class="nav-link" th:href="@{/manage_maids}"><i
+							class="bi bi-person-badge"></i> Manage Maids</a></li>
+					<li><a class="nav-link" th:href="@{/manage_users}"><i
+							class="bi bi-people"></i> Manage Users</a></li>
+					<li><a class="nav-link" th:href="@{/manage_bookings}"><i
+							class="bi bi-calendar-check"></i> Bookings</a></li>
+					<li><a class="nav-link" th:href="@{/manage_payments}"><i
+							class="bi bi-credit-card"></i> Payments</a></li>
+					<li><a class="nav-link" th:href="@{/settings}"><i
+							class="bi bi-gear"></i> Settings</a></li>
+					<li><a class="nav-link text-danger" th:href="@{/logout}"><i
+							class="bi bi-box-arrow-right"></i> Logout</a></li>
+				</ul>
+			</nav>
+
+			<!-- Main Content -->
+			<main class="col-md-10 ms-sm-auto px-4">
+				<!-- Top Navbar -->
+				<nav class="navbar navbar-expand-lg mb-4">
+					<div class="container-fluid">
+						<span class="navbar-brand fw-bold text-primary">Maid For
+							You - Admin Panel</span>
+						<div class="d-flex align-items-center">
+							<span class="adminName fw-semibold">Welcome, &nbsp;<span
+								th:text="${adminData.name}">Admin</span></span>
+						</div>
+						
+						<div class="notification-icon position-relative">
+							<i class="bi bi-bell" data-bs-toggle="offcanvas"
+								data-bs-target="#notification"></i> <span
+								class="badge bg-danger badge bg-danger position-absolute top-0 start-100 translate-middle"
+								th:if="${Count > 0}" th:text="${Count}"> </span>
+						</div>
+						
+					</div>
+				</nav>
+				
+				
+				
+				<!-- Notifivcation Offcanvas -->
+
+				<div class="offcanvas offcanvas-end" id="notification" tabindex="-1">
+					<div class="offcanvas-header bg-warning">
+						<h3>Notification Bar</h3>
+						<button class="btn btn-close" data-bs-dismiss="offcanvas"></button>
+					</div>
+
+					<div class="offcanvas-body">
+						<div class="list-group">
+
+							<div th:each="note : ${notifications}"
+								class="list-group-item notification-item d-flex justify-content-between align-items-start position-relative">
+
+								<button class="btn btn-close position-absolute end-0 me-2"
+									data-bs-dismiss="list-group-item"
+									th:onclick="'window.location.href=\'' + @{/admin_notification_delete(id=${note.id})} + '\';'"></button>
+
+								<div class="ms-2 me-auto">
+									<div class="fw-semibold" th:text="${note.message}"></div>
+									<div class="small text-muted mt-1"
+										th:text="${#temporals.format(note.timestamp, 'dd MMM yyyy, hh:mm a')}"></div>
+								</div>
+
+							</div>
+
+						</div>
+
+
+					</div>
+
+				</div>
+				
+				
+
+				<!-- Page Header -->
+				<div class="d-flex justify-content-between align-items-center mb-4">
+					<h2 class="fw-bold text-primary">Manage Users</h2>
+					<button class="btn btn-yellow" data-bs-toggle="modal"
+						data-bs-target="#addUserModal">
+						<i class="bi bi-plus-circle"></i> Add User
+					</button>
+				</div>
+
+				<!-- Users Table -->
+				<div class="card mb-4">
+					<div class="card-body">
+						<table class="table table-hover align-middle">
+							<thead>
+								<tr>
+									<th>ID</th>
+									<th>Name</th>
+									<th>Phone</th>
+									<th>Email</th>
+									<th>Address</th>
+									<th>Actions</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="user : ${userData.content}">
+									<td th:text="${user.userid}">00</td>
+									<td th:text="${user.name}">Rahul Sharma</td>
+									<td th:text="${user.userPhno}">9876543210</td>
+									<td th:text="${user.email}">rahul@example.com</td>
+									<td th:text="${user.address}">5</td>
+									<td><a th:href="@{'/manage_users?id=' + ${user.userid}}"><button
+												class="btn btn-sm btn-primary me-1">
+												<i class="bi bi-pencil"></i>
+											</button></a> <a th:href="@{'/delete_user?id=' + ${user.userid}}"><button
+												class="btn btn-sm btn-danger"
+												onclick="return confirm('Are you sure you want to delete User!')">
+												<i class="bi bi-trash"></i>
+											</button></a></td>
+								</tr>
+							</tbody>
+						</table>
+						
+						<!-- Payments Pagination Controls -->
+				<div class="pagination-container text-center mt-4">
+					<a th:if="${userData.hasPrevious()}"
+						th:href="@{/manage_users(userPage=${userData.number - 1}, feedbackPage=${currentFeedbackPage})}"
+						class="btn btn-outline-primary mx-1">Previous</a> <a
+						th:if="${!userData.first}"
+						th:href="@{/manage_users(userPage=0, feedbackPage=${currentFeedbackPage})}"
+						class="btn btn-outline-primary mx-1">First</a> <span
+						th:each="i : ${#numbers.sequence(1, userData.totalPages)}">
+						<a
+						th:href="@{/manage_users(userPage=${i - 1}, feedbackPage=${currentFeedbackPage})}"
+						th:text="${i}" class="btn mx-1"
+						th:classappend="${i - 1 == userData.number} ? 'btn-primary' : 'btn-outline-primary'">
+					</a>
+					</span> <a th:if="${!userData.last}"
+						th:href="@{/manage_users(userPage=${userData.totalPages - 1}, feedbackPage=${currentFeedbackPage})}"
+						class="btn btn-outline-primary mx-1">Last</a> <a
+						th:if="${userData.hasNext()}"
+						th:href="@{/manage_users(userPage=${userData.number + 1}, feedbackPage=${currentFeedbackPage})}"
+						class="btn btn-outline-primary mx-1">Next</a>
+				</div>
+				
+				<!-- end -->
+						
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
+
+	<!-- Add User Modal -->
+	<div class="modal fade" id="addUserModal" tabindex="-1"
+		aria-labelledby="addUserModalLabel" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header bg-primary text-white">
+					<h5 class="modal-title" id="addUserModalLabel">Add New User</h5>
+					<button type="button" class="btn-close btn-close-white"
+						data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body position-relative">
+					<form th:action="@{/admin_users_add}" th:object="${user}"
+						method="post" enctype="multipart/form-data">
+						<input type="hidden" th:field="*{userid}">
+						<div class="mb-3">
+							<label for="userName" class="form-label">Full Name</label> <input
+								type="text" class="form-control" id="userName"
+								th:field="*{name}" required>
+						</div>
+						<div class="mb-3">
+							<label for="userphno" class="form-label">Mobile Number:</label> <input
+								type="tel" class="form-control" id="userphno"
+								th:field="*{userPhno}" pattern="[0-9]{10}" inputmode="numeric"
+								maxlength="10" required>
+						</div>
+						<div class="mb-3">
+							<label for="userEmail" class="form-label">Email:</label> <input
+								type="email" class="form-control" id="userEmail"
+								th:field="*{email}" required>
+						</div>
+						<div class="mb-3">
+							<label for="useraddrs" class="form-label">Address:</label>
+							<textarea th:field="*{address}" class="form-control"
+								id="useraddrs" rows="2"></textarea>
+						</div>
+						<div class="mb-3">
+							<label for="userprofileimage" class="form-label">Profile
+								Image</label> <input type="file" class="form-control"
+								id="userprofileimage" name="profileImage" required>
+						</div>
+						<div class="mb-3 position-relative">
+							<label for="userPass" class="form-label">Password:</label> <input
+								type="password" class="form-control" id="userpass"
+								th:field="*{userPassword}" required>
+								<i class="bi bi-eye-slash position-absolute ; end-0 translate-middle-y me-3" style="cursor:pointer; top:70%;" onclick="togglePassword('userpass', this)"></i>
+						</div>
+
+						<button type="submit" class="btn btn-primary"
+							data-bs-toggle="modal" data-bs-target="#AddUserModal">Register
+							User</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal -->
+	<div class="modal fade" id="AddUserModal" tabindex="-1"
+		aria-labelledby="AddUserModalLabel" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+
+				<!-- Modal Header -->
+				<div class="modal-header bg-warning">
+					<h5 class="modal-title" id="AddUserModalLabel">Register User
+						Successfully...</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"
+						aria-label="Close"></button>
+				</div>
+
+				<!-- Modal Body -->
+				<div class="modal-body bg-success">
+					<p>User are Register Successfully Please Check On The Manage
+						Page</p>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+
+
+
+	<!-- Edit User Modal -->
+	<div class="modal fade" id="editUserModal" tabindex="-1"
+		aria-labelledby="editUserModalLabel" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header bg-primary text-white">
+					<h5 class="modal-title" id="editUserModalLabel">Add New User</h5>
+					<button type="button" class="btn-close btn-close-white"
+						data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<form th:action="@{/editUser}" th:object="${editUser}"
+						method="post">
+						<input type="hidden" th:field="*{userid}" />
+						<div class="mb-3">
+							<label for="userName" class="form-label">Full Name</label> <input
+								type="text" class="form-control" id="userName"
+								th:field="*{name}" required>
+						</div>
+						<div class="mb-3">
+							<label for="userEmail" class="form-label">Mobile Number:</label>
+							<input type="tel" class="form-control" id="userEmail"
+								th:field="*{userPhno}" required>
+						</div>
+						<div class="mb-3">
+							<label for="userEmail" class="form-label">Email:</label> <input
+								type="email" class="form-control" id="userEmail"
+								th:field="*{email}" required>
+						</div>
+						<div class="mb-3">
+							<label for="useraddrs" class="form-label">Address:</label>
+							<textarea th:field="*{address}" class="form-control"
+								id="useraddrs" rows="2"></textarea>
+						</div>
+
+						<button type="submit" class="btn btn-primary"
+							data-bs-toggle="modal" data-bs-target="#EditUserModal">Update
+							User</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal -->
+	<div class="modal fade" id="EditUserModal" tabindex="-1"
+		aria-labelledby="EditUserModalLabel" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+
+				<!-- Modal Header -->
+				<div class="modal-header bg-warning">
+					<h5 class="modal-title" id="EditUserModalLabel">User are
+						Updated Successfully...</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"
+						aria-label="Close"></button>
+				</div>
+
+				<!-- Modal Body -->
+				<div class="modal-body bg-success">
+					<p>User are Updated Successfully Please Check On The Manage
+						Page</p>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+
+	<!-- Template Javascript -->
+	<script th:src="@{/js/admin.js}"></script>
+
+	<script th:if="${openEditModal}">
+		document.addEventListener("DOMContentLoaded", function() {
+			var modal = new bootstrap.Modal(document
+					.getElementById('editUserModal'));
+			modal.show();
+		});
+		document.getElementById('userphno')
+				.addEventListener(
+						'input',
+						function() {
+							this.value = this.value.replace(/\D/g, '')
+									.substring(0, 10);
+						});
+		
+	</script>
+
+
+
+
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+
+ <!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Password</title>
+  <link rel="icon" th:href="@{/logo.png}" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+	<!-- Favicon -->
+<link th:href="@{/images/logo.png}" rel="icon">
+<!-- css -->
+<link th:href="@{/css/updatePass.css}" rel="stylesheet">
+  
+</head>
+<body>
+  <div class="container">
+    <form th:action="@{/update_password}" method="post">
+      <div class="card">
+        <h2>Update Password</h2>
+        <input type="hidden" name="userPhno" th:value="${phone}">
+
+        <label for="newPassword">New Password</label>
+        <div class="input-group">
+          <input type="password" id="newPass" class="passInput" name="newPass" placeholder="Enter new password" required>
+          <i class="bi bi-eye-slash toggle-icon" onclick="togglePassword('newPass', this)"></i>
+        </div>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="input-group">
+          <input type="password" id="confirmPass" class="passInput" name="confirmPass" placeholder="Confirm new password" required>
+          <i class="bi bi-eye-slash toggle-icon" onclick="togglePassword('confirmPass', this)"></i>
+        </div>
+
+        <button type="submit">Update</button>
+
+        <p th:if="${successMsg}" class="message" th:text="${successMsg}"></p>
+        <p th:if="${errorMsg}" class="error" th:text="${errorMsg}"></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Show / Hide Password
+    function togglePassword(fieldId, iconElement) {
+      const field = document.getElementById(fieldId);
+      const isPassword = field.type === "password";
+      field.type = isPassword ? "text" : "password";
+      iconElement.classList.toggle("bi-eye");
+      iconElement.classList.toggle("bi-eye-slash");
+    }
+  </script>
+
+  <script th:src="@{https://code.jquery.com/jquery-3.4.1.min.js}"></script>
+  <script th:src="@{https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+ 

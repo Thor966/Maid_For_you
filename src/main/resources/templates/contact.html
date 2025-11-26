@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="utf-8">
+<title>Maid For You...- Cleaning Company Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="keywords" content="Cleaning Company Website">
+<meta name="description" content="Cleaning Company Website">
+
+
+
+<!-- Google Font -->
+<link
+	th:href="@{https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400&display=swap}"
+	rel="stylesheet">
+
+<!-- CSS Libraries -->
+<link
+	th:href="@{https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css}"
+	rel="stylesheet">
+<link
+	th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css}"
+	rel="stylesheet">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link th:href="@{/lib/owlcarousel/assets/owl.carousel.min.css}"
+	rel="stylesheet">
+<link th:href="@{/lib/lightbox/css/lightbox.min.css}" rel="stylesheet">
+
+<!-- Additional Favicon -->
+<link th:href="@{/images/logo.png}" rel="icon" type="image/png">
+
+<!-- Template Stylesheet -->
+<link th:href="@{/css/style.css}" rel="stylesheet">
+<link th:href="@{/css/contact.css}" rel="stylesheet">
+</head>
+
+<body>
+	<div class="wrapper">
+	
+	<div class="toast-container position-fixed p-3 mb-5"
+			style="top: 20px; right: 20px; z-index: 4000;">
+
+			<!-- Success Toast -->
+			<div th:if="${successMsg}"
+				class="toast align-items-center text-white bg-success border-0"
+				id="successToast" role="alert" aria-live="assertive"
+				aria-atomic="true">
+				<div class="d-flex">
+					<div class="toast-body" th:text="${successMsg}"></div>
+
+				</div>
+			</div>
+
+			<!-- Error Toast -->
+			<div th:if="${errorMsg}"
+				class="toast align-items-center text-white bg-danger border-0"
+				id="errorToast" role="alert" aria-live="assertive"
+				aria-atomic="true">
+				<div class="d-flex">
+					<div class="toast-body" th:text="${errorMsg}"></div>
+
+				</div>
+			</div>
+
+		</div>
+
+		<!-- Header Start -->
+		<div class="header">
+			<div class="container-fluid">
+				<div class="header-top row align-items-center">
+					<div class="col-lg-3">
+						<div class="brand">
+							<a th:href="@{/}"> Maid For You... <!-- <img th:src="@{/img/logo.png}" alt="Logo"> -->
+							</a>
+						</div>
+					</div>
+					<div class="col-lg-9">
+						<div class="topbar">
+							<div class="topbar-col">
+								<a href="tel:+01234567890"><i class="fa fa-phone-alt"></i>+
+									91 - 0240-2558101 to 10</a>
+							</div>
+							<div class="topbar-col">
+								<a href="mailto:maidforyou431001@gmail.com"><i
+									class="fa fa-envelope"></i>maidforyou431001@gmail.com</a>
+							</div>
+							<div class="topbar-col">
+								<div class="topbar-social">
+									<a href="https://twitter.com/MaidFor3082"><i
+										class="fab fa-twitter"></i></a> <a href="#"><i
+										class="fab fa-facebook-f"></i></a> <a
+										href="https://youtube.com/@MaidForYouWebServices?si=0LvkMbbAbO0p-J3m"><i
+										class="fab fa-youtube"></i></a> <a href="#"><i
+										class="fab fa-instagram"></i></a> <a
+										href="https://twitter.com/MaidFor3082"><i
+										class="fab fa-linkedin-in"></i></a>
+								</div>
+							</div>
+						</div>
+						<div class="navbar navbar-expand-lg bg-light navbar-light">
+							<a href="#" class="navbar-brand">MENU</a>
+							<button type="button" class="navbar-toggler"
+								data-toggle="collapse" data-target="#navbarCollapse">
+								<span class="navbar-toggler-icon"></span>
+							</button>
+
+							<div class="collapse navbar-collapse justify-content-between"
+								id="navbarCollapse">
+								<div class="navbar-nav ml-auto">
+									<a th:href="@{/}" class="nav-item nav-link">Home</a> <a
+										th:href="@{/about}" class="nav-item nav-link">About</a> <a
+										th:href="@{/service}" class="nav-item nav-link">Service</a> <a
+										th:href="@{/bookings}" class="nav-item nav-link">Booking</a> <a
+										th:href="@{/contact}" class="nav-item nav-link active">Contact</a>
+									<!-- Profile dropdown for user or maid -->
+									<div th:if="${session.user != null or session.maid != null or session.admin != null}"
+										class="nav-item dropdown">
+										<a href="#" class="nav-link dropdown-toggle"
+											data-toggle="dropdown"> <i
+											class="bi bi-person-fill bi-lg"></i>
+										</a>
+										<div class="dropdown-menu dropdown-menu-right">
+										
+											<!-- Admin links -->
+											<a th:if="${session.admin != null}" th:href="@{/admin_dashboard}"
+												class="dropdown-item">My Profile</a> <a
+												th:if="${session.admin != null}" th:href="@{/settings}"
+												class="dropdown-item">Settings</a>
+										
+											<!-- User links -->
+											<a th:if="${session.user != null}" th:href="@{/user_profile}"
+												class="dropdown-item">My Profile</a> <a
+												th:if="${session.user != null}" th:href="@{/user_settings}"
+												class="dropdown-item">Settings</a>
+
+											<!-- Maid links -->
+											<a th:if="${session.maid != null}" th:href="@{/maid_profile}"
+												class="dropdown-item">My Profile</a> <a
+												th:if="${session.maid != null}"
+												th:href="@{/maid_profile_settings}" class="dropdown-item">Settings</a>
+
+											<div class="dropdown-divider"></div>
+											<a th:href="@{/logout}" class="dropdown-item text-danger">Logout</a>
+										</div>
+									</div>
+									
+									<a th:if="${session.user == null and session.maid == null and session.admin == null}" id="loginBtn"
+										th:href="@{/login}" class="btn">Login here</a>
+									
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Header End -->
+
+
+
+
+	<!-- Page Header Start -->
+	<div class="page-header">
+		<div class="container">
+			<div class="row">
+				<div class="col-12">
+					<h2>Contact Us</h2>
+				</div>
+				<div class="col-12">
+					<a th:href="@{/}">Home</a> <a th:href="@{/contact}">Contact Us</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Page Header End -->
+
+	<!-- Contact Start -->
+	<div class="contact">
+		<div class="container">
+			<div class="section-header">
+				<p>Contact Us</p>
+				<h2>Find Your Answer / Send Message</h2>
+			</div>
+			<div class="row">
+				<div class="col-md-6">
+					<div class="faqs">
+						<div id="accordion">
+							<div class="card">
+								<div class="card-header">
+									<a class="card-link collapsed" data-toggle="collapse"
+										href="#collapseOne" aria-expanded="true"> <span>1</span>
+										How do I schedule a cleaning service?
+									</a>
+								</div>
+								<div id="collapseOne" class="collapse show"
+									data-parent="#accordion">
+									<div class="card-body">Scheduling a cleaning service is
+										easy! You can either call us directly or fill out our online
+										booking form. We'll work with you to find a convenient time
+										for your cleaning appointment.</div>
+								</div>
+							</div>
+							<div class="card">
+								<div class="card-header">
+									<a class="card-link" data-toggle="collapse" href="#collapseTwo">
+										<span>2</span> Do I need to be present during the cleaning?
+									</a>
+								</div>
+								<div id="collapseTwo" class="collapse" data-parent="#accordion">
+									<div class="card-body">It's up to you! Many of our
+										clients prefer to be present during the first cleaning
+										appointment to show our team around and discuss any specific
+										instructions. However, it's not necessary for you to be
+										present for subsequent cleanings.</div>
+								</div>
+							</div>
+							<div class="card">
+								<div class="card-header">
+									<a class="card-link" data-toggle="collapse"
+										href="#collapseThree"> <span>3</span> Are your cleaners
+										trained and background checked?
+									</a>
+								</div>
+								<div id="collapseThree" class="collapse"
+									data-parent="#accordion">
+									<div class="card-body">Yes, all of our cleaners undergo
+										thorough training and background checks before joining our
+										team. We prioritize safety and professionalism in every aspect
+										of our service.</div>
+								</div>
+							</div>
+							<div class="card">
+								<div class="card-header">
+									<a class="card-link" data-toggle="collapse"
+										href="#collapseFour"> <span>4</span> Do you bring your own
+										cleaning supplies?
+									</a>
+								</div>
+								<div id="collapseFour" class="collapse" data-parent="#accordion">
+									<div class="card-body">Yes, we provide all the necessary
+										cleaning supplies and equipment. However, if you have specific
+										products or equipment you'd like us to use, please let us know
+										and we'll accommodate your request.</div>
+								</div>
+							</div>
+							<div class="card">
+								<div class="card-header">
+									<a class="card-link" data-toggle="collapse"
+										href="#collapseFive"> <span>5</span> What areas do you
+										serve?
+									</a>
+								</div>
+								<div id="collapseFive" class="collapse" data-parent="#accordion">
+									<div class="card-body">We proudly serve [insert service
+										area]. If you're unsure whether we cover your location, please
+										don't hesitate to contact us for clarification.</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="contact-form-container">
+						<form th:action="@{/contactus}" method="post">
+							<h2>Contact Us</h2>
+							<div class="form-group">
+								<label for="name">Name:</label> <input type="text" id="name"
+									name="name" required>
+							</div>
+							<div class="form-group">
+								<label for="email">Email:</label> <input type="email" id="email"
+									name="toemail" required>
+							</div>
+							<div class="form-group">
+								<label for="message">Message:</label>
+								<textarea id="message" name="message" required></textarea>
+							</div>
+
+							<div class="form-group">
+								<input type="submit" value="Submit">
+							</div>
+						</form>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</div>
+	<!-- Contact End -->
+
+
+		<!-- Footer Start -->
+		<div class="footer">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-6 col-lg-3">
+						<div class="footer-contact">
+							<h2>Get In Touch</h2>
+							<p>
+								<i class="fa fa-map-marker-alt"></i> International Centre of
+								Excellence in Engineering and Management CIDCO Mahanagar,
+								Mailing address: Opp. Bajaj Auto Main Gate, Aurangabad-431136
+							</p>
+							<p>
+								<i class="fa fa-phone-alt"></i>Ph: + 91 - 0240- 2558101 to 10
+							</p>
+							<p>
+								<i class="fa fa-envelope"></i> maidforyou431001@gmail.com
+							</p>
+							<div class="footer-social">
+								<a th:href="@{https://twitter.com/MaidFor3082}"><i
+									class="fab fa-twitter"></i></a> <a th:href="@{#}"><i
+									class="fab fa-facebook-f"></i></a> <a
+									th:href="@{https://youtube.com/@MaidForYouWebServices?si=0LvkMbbAbO0p-J3m}"><i
+									class="fab fa-youtube"></i></a> <a th:href="@{#}"><i
+									class="fab fa-instagram"></i></a> <a
+									th:href="@{https://twitter.com/MaidFor3082}"><i
+									class="fab fa-linkedin-in"></i></a>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6 col-lg-3">
+						<div class="footer-link">
+							<h2>Useful Link</h2>
+							<a th:href="@{/about}">About Us</a> <a th:href="@{/about}">Our Story</a> <a
+								th:href="@{/service}">Our Services</a> <a th:href="@{/bookings}">Our
+								Maids</a> <a th:href="@{/contact}">Contact Us</a>
+						</div>
+					</div>
+					<div class="col-md-6 col-lg-3">
+						<div class="footer-link">
+							<h2>Useful Link</h2>
+							<a th:href="@{/bookings}">Our Clients</a> <a th:href="@{/bookings}">Clients
+								Review</a> <a th:href="@{/bookings}">Ongoing Project</a> <a th:href="@{/contact}">Customer
+								Support</a> <a th:href="@{/contact}">FAQs</a>
+						</div>
+					</div>
+					<div class="col-md-6 col-lg-3">
+						<div class="footer-form">
+							<h2>Stay Updated</h2>
+							<p>Get connected to our technical executive</p>
+							<form th:action="@{/subscribe}" th:object="${subscriber}"
+								method="post" class="subscriber" novalidate>
+								<input class="form-control" th:field="*{email}"
+									th:placeholder="'Email here'" required
+									pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$">
+
+								<button class="btn mt-2" type="submit">Submit</button>
+							</form>
+						</div>
+					</div>
+
+
+
+				</div>
+			</div>
+			<div class="container footer-menu">
+				<div class="f-menu">
+					<a th:href="@{#}">Terms of use</a> <a th:href="@{#}">Privacy
+						policy</a> <a th:href="@{#}">Cookies</a> <a th:href="@{#}">Help &
+						FQAs</a> <a th:href="@{/contact}">Contact us</a>
+				</div>
+			</div>
+			<div class="container copyright">
+				<div class="row">
+					<div class="col-md-6">
+						<p>
+							&copy; <a th:href="@{#}">Maid For You...</a> All Right Reserved.
+						</p>
+					</div>
+					<div class="col-md-6">
+						<p>
+							Designed By <a th:href="@{#}">Maid For You...</a>
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Footer End -->
+
+	<!-- Back to Top Button -->
+	<a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+
+	
+
+	<!-- JavaScript Libraries -->
+	<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+	<script
+		src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+	<script src="lib/easing/easing.min.js"></script>
+	<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+	<script src="lib/isotope/isotope.pkgd.min.js"></script>
+	<script src="lib/lightbox/js/lightbox.min.js"></script>
+
+	<!-- Google Translate Popup -->
+		<button class="translate-btn" onclick="loadTranslator()">🌐 Translate</button>
+
+<div id="google_translate_container">
+    <span id="close_translate" onclick="closeTranslate()">×</span>
+    <div id="google_translate_element"></div>
+</div>
+
+	<script type="text/javascript">
+	function loadTranslator() {
+	    if (!window.googleTranslateLoaded) {
+	        window.googleTranslateLoaded = true;
+
+	        var script = document.createElement('script');
+	        script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+	        document.body.appendChild(script);
+	    }
+	    
+	    document.getElementById('google_translate_container').style.display = "block";
+	}
+
+	function googleTranslateElementInit() {
+	    new google.translate.TranslateElement({
+	        pageLanguage: 'en',
+	        includedLanguages: 'en,hi,mr'
+	    }, 'google_translate_element');
+	}
+
+	function closeTranslate() {
+	    document.getElementById('google_translate_container').style.display = 'none';
+	}
+	
+	document.addEventListener("DOMContentLoaded", function() {
+		const successToastEl = document.getElementById('successToast');
+		const errorToastEl = document.getElementById('errorToast');
+
+		if (successToastEl) {
+			const toast = new bootstrap.Toast(successToastEl, {
+				delay : 4000,
+				autohide : true
+			});
+			toast.show();
+		}
+
+		if (errorToastEl) {
+			const toast = new bootstrap.Toast(errorToastEl, {
+				delay : 3000,
+				autohide : true
+			});
+			toast.show();
+		}
+	});
+	
+	</script>
+
+
+	<!-- Template Javascript -->
+	<script src="/js/main.js"></script>
+
+
+</body>
+
+</html>

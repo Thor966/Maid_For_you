@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send OTP</title>
+    <link rel="icon" th:href="@{/logo.png}" type="image/png">
+    <!-- Favicon -->
+    <link th:href="@{/images/logo.png}" rel="icon">
+    <link th:href="@{/css/forgot.css}" rel="stylesheet">
+
+    <style>
+        
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <form th:action="@{/send-otp}" method="post">
+        <div class="card">
+            <h2>Send OTP</h2>
+            <label for="phoneNumber">Phone Number</label>
+            <input type="text"
+                   id="phoneNumber"
+                   name="phone"
+                   class="passInput"
+                   placeholder="Enter Your Phone Number"
+                   required>
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>
+ 
+  

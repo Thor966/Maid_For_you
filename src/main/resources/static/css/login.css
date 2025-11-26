@@ -1,0 +1,337 @@
+/*  body {
+            background: linear-gradient(115deg, #56d8e4 10%, #9f01ea 90%);
+            padding-top: 50px; Adjust according to your design
+        }
+
+        .container {
+            background: #fff !important; Override Bootstrap background
+            padding: 30px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+            max-width: 400px; Adjust width as needed
+            margin: auto;
+        }
+
+        .container .text-center {
+            font-size: 32px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .container .form-control {
+            font-size: 17px;
+        }
+
+        .container .btn-primary {
+            background-color: #3498db; Change background color
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            width: 100%;
+            height: 55px; Increase button size
+            background: -webkit-linear-gradient(right, #56d8e4, #9f01ea, #56d8e4, #9f01ea);
+            transition: all 0.4s;
+        }
+
+        .container .btn-primary:hover {
+            background: -webkit-linear-gradient(left, #56d8e4, #9f01ea, #56d8e4, #9f01ea);
+        }
+
+        .container .btn-primary:active {
+            background: -webkit-linear-gradient(right, #56d8e4, #9f01ea, #56d8e4, #9f01ea);
+        }
+
+        .container .btn-primary:focus {
+            background: -webkit-linear-gradient(right, #56d8e4, #9f01ea, #56d8e4, #9f01ea);
+        }
+
+        .container .btn-primary:disabled {
+            background: -webkit-linear-gradient(right, #56d8e4, #9f01ea, #56d8e4, #9f01ea);
+        }
+
+        .container .btn-primary:disabled:hover {
+            background: -webkit-linear-gradient(right, #56d8e4, #9f01ea, #56d8e4, #9f01ea);
+        }
+
+        .container .btn-primary:disabled:active {
+            background: -webkit-linear-gradient(right, #56d8e4, #9f01ea, #56d8e4, #9f01ea);
+        }
+
+        .container .btn-primary:disabled:focus {
+            background: -webkit-linear-gradient(right, #56d8e4, #9f01ea, #56d8e4, #9f01ea);
+        }
+
+
+        .container .btn-link {
+            color: #3498db;
+            text-decoration: none;
+
+        }
+
+        .container .btn-link:hover {
+            text-decoration: underline;
+        }
+
+        .container .btn-link {
+          text-align: center;
+        }
+
+        .container .signup-link {
+          text-align: center;
+        }
+
+        .container .signup-link a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .container .signup-link a:hover {
+            text-decoration: underline;
+        }
+       
+       
+       
+
+.alert-danger {
+  position: relative;
+  width: 90%;                  
+  max-width: 420px;            
+  margin: 0 auto 12px auto;    
+  background-color: #fdecea;
+  color: #b71c1c;
+  border-left: 1px solid #e53935;
+  border-radius: 6px;
+  font-size: 12px !important;
+  font-weight: 500;
+  padding: 6px 28px 6px 12px;
+  box-shadow: 0 1px 6px rgba(229, 57, 53, 0.1);
+  text-align: left;
+}
+
+
+.alert .btn-close {
+  position: absolute;
+  top: -8px;
+  right: 0px;
+  width: 0.7rem;
+  height: 0.7rem;
+  opacity: 0.6;
+  filter: invert(39%) sepia(70%) saturate(400%) hue-rotate(330deg);
+  transition: opacity 0.2s ease;
+}
+
+.alert .btn-close:hover {
+  opacity: 1;
+}
+
+Optional small fade-in
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.alert-danger {
+  animation: fadeIn 0.25s ease-in-out;
+}
+ */
+ 
+ 
+ 
+ 
+ 
+ body {
+    background: linear-gradient(115deg, #56d8e4 10%, #9f01ea 90%);
+    padding-top: 40px;
+}
+
+/* Responsive container */
+.container {
+    background: #fff !important;
+    padding: 30px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    max-width: 35%;
+    width: 100%;
+    margin: auto;
+    border-radius: 10px;
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+    body {
+        padding-top: 20px;
+    }
+
+    .container {
+        max-width: 90% !important;
+        padding: 20px !important;
+    }
+
+    .container h2 {
+        font-size: 26px !important;
+    }
+
+    .container .form-control {
+        font-size: 15px;
+    }
+
+    .container .btn-primary {
+        font-size: 16px;
+        height: 48px;
+    }
+
+    .alert-danger {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+}
+
+/* Tablets 769px - 992px */
+@media (min-width: 769px) and (max-width: 992px) {
+    .container {
+        max-width: 55% !important;
+    }
+}
+
+/* Large Desktop */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 30%;
+    }
+}
+
+/* Button styles */
+.container .btn-primary {
+    background-color: #3498db;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    width: 100%;
+    height: 55px;
+    background: -webkit-linear-gradient(right, #56d8e4, #9f01ea, #56d8e4, #9f01ea);
+    transition: all 0.4s;
+}
+
+.container .btn-primary:hover {
+    background: -webkit-linear-gradient(left, #56d8e4, #9f01ea, #56d8e4, #9f01ea);
+}
+
+/* Alert box */
+.alert-danger {
+  position: relative;
+  width: 90%;
+  max-width: 420px;
+  margin: 0 auto 12px auto;
+  background-color: #fdecea;
+  color: #b71c1c;
+  border-left: 1px solid #e53935;
+  border-radius: 6px;
+  font-size: 12px !important;
+  font-weight: 500;
+  padding: 6px 28px 6px 12px;
+  box-shadow: 0 1px 6px rgba(229, 57, 53, 0.1);
+  text-align: left;
+}
+
+.alert .btn-close {
+  position: absolute;
+  top: -8px;
+  right: 0px;
+  width: 0.7rem;
+  height: 0.7rem;
+  opacity: 0.6;
+  filter: invert(39%) sepia(70%) saturate(400%) hue-rotate(330deg);
+  transition: opacity 0.2s ease;
+}
+
+.alert .btn-close:hover {
+  opacity: 1;
+}
+
+.signup-link {
+    font-size: 14px !important;
+}
+
+.signup-link a {
+    font-size: 14px !important;
+}
+
+
+
+/* Floating Translate Button */
+.translate-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 25px;
+    background-color: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    cursor: pointer;
+    z-index: 9999;
+    transition: all 0.3s ease;
+}
+
+.translate-btn:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+/* Translate Popup Container */
+#google_translate_container {
+    position: fixed;
+    bottom: 80px;
+    right: 25px;
+    background: #ffffff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    z-index: 9999;
+    display: none;
+    animation: fadeIn 0.3s ease;
+    min-width: 200px;
+}
+
+/* Close Button */
+#close_translate {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #ff4d4d;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+}
+
+#close_translate:hover {
+    background: #e60000;
+    transform: rotate(90deg);
+}
+
+/* Smooth fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+.alert-danger {
+  animation: fadeIn 0.25s ease-in-out;
+}
