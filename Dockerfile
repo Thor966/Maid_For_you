@@ -1,14 +1,13 @@
-# Use official Tomcat image with JDK 17
+# Dockerfile
 FROM tomcat:10.1-jdk17
 
-# Remove default ROOT app from Tomcat
+# Remove default ROOT app
 RUN rm -rf /usr/local/tomcat/webapps/*
 
-# Copy your WAR file into the webapps folder
-COPY target/*.war /usr/local/tomcat/webapps/ROOT.war
+# Copy your built WAR into Tomcat's webapps as ROOT.war
+# Make sure the WAR name below matches your target build
+COPY target/Maid_For_You-0.0.1-SNAPSHOT.war /usr/local/tomcat/webapps/ROOT.war
 
-# Expose Tomcat port
 EXPOSE 8080
 
-# Start Tomcat
 CMD ["catalina.sh", "run"]

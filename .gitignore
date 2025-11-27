@@ -2,8 +2,6 @@
 /.idea/
 *.iml
 *.log
-src/main/resources/application.properties
-src/main/resources/application.yml
 .env
 uploads/
 .DS_Store
